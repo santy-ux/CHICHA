@@ -1,0 +1,12 @@
+.login-fondo {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f4f6f9;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+}
