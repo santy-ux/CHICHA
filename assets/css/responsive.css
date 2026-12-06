@@ -1,0 +1,39 @@
+/* ===== Tablet ===== */
+@media (max-width: 991px) {
+  .menu-lateral {
+    width: 190px;
+  }
+
+  .enlace-menu {
+    padding: 12px 16px;
+  }
+}
+
+/* ===== Celular: el menú se esconde y se abre con el botón ===== */
+@media (max-width: 767px) {
+  .menu-lateral {
+    position: fixed;
+    top: 60px;
+    left: -230px;
+    width: 220px;
+    height: calc(100vh - 60px);
+    z-index: 1030;
+    transition: left 0.3s;
+  }
+
+  .menu-lateral.menu-abierto {
+    left: 0;
+  }
+
+  .contenido {
+    padding: 16px !important;
+  }
+
+  #caja-notificaciones {
+    width: calc(100% - 40px);
+  }
+
+  .tarjeta-indicador .numero {
+    font-size: 1.6rem;
+  }
+}
