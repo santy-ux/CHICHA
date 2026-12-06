@@ -1,0 +1,20 @@
+{
+  "name": "chicha",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx live-server --port=5500",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santy-ux/CHICHA.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/santy-ux/CHICHA/issues"
+  },
+  "homepage": "https://github.com/santy-ux/CHICHA#readme"
+}
