@@ -25,7 +25,7 @@ formLogin.addEventListener("submit", async function (e) {
 
     guardarToken(datos.token);
     guardarUsuario(datos.user);
-    console.log("Login correcto:", datos.user);
+    mostrarPanel();
 
   } catch (error) {
     mensajeError.textContent = error.message;

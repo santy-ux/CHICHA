@@ -14,3 +14,9 @@ async function loginRequest(email, password) {
 
   return resultado.data;
 }
+
+// Perfil del usuario logueado con Axios
+async function obtenerPerfil() {
+  const response = await axios.get(`${API_URL}/auth/profile`, cabeceraAxios());
+  return response.data.data;
+}
