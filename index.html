@@ -1,18 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FoodAdmin</title>
+  <title>CHICHAdmin</title>
+  <link rel="icon" href="data:,">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
+
 <body>
 
+  <!-- ================= LOGIN ================= -->
   <div id="vista-login" class="login-fondo">
     <div class="card login-card p-4">
-      <h3 class="text-center mb-3">FoodAdmin</h3>
+      <h3 class="text-center mb-3"><i class="bi bi-egg-fried text-primary"></i> CHICHAdmin</h3>
 
       <form id="form-login">
         <div class="mb-3">
@@ -32,23 +37,32 @@
       </form>
     </div>
   </div>
-    <div id="vista-panel" class="d-none">
 
-    <nav class="barra-superior d-flex justify-content-between align-items-center px-4">
-      <h5 class="m-0">FoodAdmin</h5>
-      <div>
-        <span id="nombre-usuario" class="me-3"></span>
-        <button id="boton-salir" class="btn btn-outline-danger btn-sm">Cerrar sesión</button>
+  <!-- ================= PANEL ================= -->
+  <div id="vista-panel" class="d-none">
+
+    <nav class="barra-superior d-flex justify-content-between align-items-center px-3 px-md-4">
+      <div class="d-flex align-items-center">
+        <button id="boton-menu" class="btn btn-outline-secondary btn-sm d-md-none me-2">
+          <i class="bi bi-list"></i>
+        </button>
+        <h5 class="m-0"><i class="bi bi-egg-fried text-primary me-2"></i>CHICHAdmin</h5>
+      </div>
+      <div class="d-flex align-items-center">
+        <button id="boton-perfil" class="btn btn-link text-decoration-none text-dark">
+          <i class="bi bi-person-circle me-1"></i><span id="nombre-usuario"></span>
+        </button>
+        <button id="boton-salir" class="btn btn-outline-danger btn-sm ms-2">Cerrar sesión</button>
       </div>
     </nav>
 
     <div class="d-flex">
       <aside class="menu-lateral">
-        <a href="#" class="enlace-menu activo" data-modulo="dashboard">Dashboard</a>
-        <a href="#" class="enlace-menu" data-modulo="productos">Productos</a>
-        <a href="#" class="enlace-menu" data-modulo="categorias">Categorías</a>
-        <a href="#" class="enlace-menu" data-modulo="paises">Países</a>
-        <a href="#" class="enlace-menu" data-modulo="usuarios">Usuarios</a>
+        <a href="#" class="enlace-menu activo" data-modulo="dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        <a href="#" class="enlace-menu" data-modulo="productos"><i class="bi bi-egg-fried me-2"></i>Productos</a>
+        <a href="#" class="enlace-menu" data-modulo="categorias"><i class="bi bi-tags me-2"></i>Categorías</a>
+        <a href="#" class="enlace-menu" data-modulo="paises"><i class="bi bi-globe-americas me-2"></i>Países</a>
+        <a href="#" class="enlace-menu" data-modulo="usuarios"><i class="bi bi-people me-2"></i>Usuarios</a>
       </aside>
 
       <main id="contenido" class="contenido p-4">
@@ -58,11 +72,284 @@
 
   </div>
 
+  <!-- ================= MODAL: PERFIL ================= -->
+  <div class="modal fade" id="modal-perfil" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Mi perfil</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="cuerpo-perfil"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CATEGORÍA ================= -->
+  <div class="modal fade" id="modal-categoria" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form-categoria">
+
+          <div class="modal-header">
+            <h5 class="modal-title" id="titulo-modal-categoria"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="categoria-nombre" class="form-label">Nombre *</label>
+              <input type="text" id="categoria-nombre" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label for="categoria-descripcion" class="form-label">Descripción</label>
+              <textarea id="categoria-descripcion" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="categoria-imagen" class="form-label">URL de la imagen</label>
+              <input type="text" id="categoria-imagen" class="form-control">
+            </div>
+            <div id="error-categoria" class="alert alert-danger d-none"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="boton-guardar-categoria" class="btn btn-primary">Guardar</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PAÍS ================= -->
+  <div class="modal fade" id="modal-pais" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form-pais">
+
+          <div class="modal-header">
+            <h5 class="modal-title" id="titulo-modal-pais"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="pais-nombre" class="form-label">Nombre *</label>
+              <input type="text" id="pais-nombre" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label for="pais-codigo" class="form-label">Código *</label>
+              <input type="text" id="pais-codigo" class="form-control" placeholder="Ej: CO, MX, AR">
+            </div>
+            <div class="mb-3">
+              <label for="pais-bandera" class="form-label">Bandera (emoji o URL)</label>
+              <input type="text" id="pais-bandera" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label for="pais-imagen" class="form-label">URL de la imagen</label>
+              <input type="text" id="pais-imagen" class="form-control">
+            </div>
+            <div id="error-pais" class="alert alert-danger d-none"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="boton-guardar-pais" class="btn btn-primary">Guardar</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CATEGORÍAS DE UN PAÍS ================= -->
+  <div class="modal fade" id="modal-pais-categorias" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="titulo-pais-categorias"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="cuerpo-pais-categorias"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PRODUCTO ================= -->
+  <div class="modal fade" id="modal-producto" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <form id="form-producto">
+
+          <div class="modal-header">
+            <h5 class="modal-title" id="titulo-modal-producto"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12 col-md-8">
+                <label for="producto-nombre" class="form-label">Nombre *</label>
+                <input type="text" id="producto-nombre" class="form-control">
+              </div>
+              <div class="col-12 col-md-4">
+                <label for="producto-precio" class="form-label">Precio *</label>
+                <input type="number" id="producto-precio" class="form-control" min="0" step="any">
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="producto-pais" class="form-label">País *</label>
+                <select id="producto-pais" class="form-select"></select>
+              </div>
+              <div class="col-12 col-md-6">
+                <label for="producto-categoria" class="form-label">Categoría *</label>
+                <select id="producto-categoria" class="form-select"></select>
+              </div>
+              <div class="col-12">
+                <label for="producto-descripcion" class="form-label">Descripción</label>
+                <textarea id="producto-descripcion" class="form-control" rows="3"></textarea>
+              </div>
+              <div class="col-12">
+                <label for="producto-imagen" class="form-label">URL de la imagen</label>
+                <input type="text" id="producto-imagen" class="form-control">
+              </div>
+              <div class="col-12">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="producto-disponible" checked>
+                  <label class="form-check-label" for="producto-disponible">Disponible</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div id="error-producto" class="alert alert-danger d-none m-0"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="boton-guardar-producto" class="btn btn-primary">Guardar</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: DETALLE DE PRODUCTO ================= -->
+  <div class="modal fade" id="modal-detalle-producto" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Detalle del producto</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="cuerpo-detalle-producto"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: USUARIO ================= -->
+  <div class="modal fade" id="modal-usuario" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <form id="form-usuario" autocomplete="off">
+
+          <div class="modal-header">
+            <h5 class="modal-title" id="titulo-modal-usuario"></h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="usuario-nombre" class="form-label">Nombre *</label>
+              <input type="text" id="usuario-nombre" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label for="usuario-email" class="form-label">Correo *</label>
+              <input type="text" id="usuario-email" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label for="usuario-telefono" class="form-label">Teléfono</label>
+              <input type="text" id="usuario-telefono" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label for="usuario-password" class="form-label">Contraseña</label>
+              <input type="password" id="usuario-password" class="form-control" autocomplete="new-password">
+              <div id="ayuda-password" class="form-text"></div>
+            </div>
+            <div class="mb-3">
+              <label for="usuario-rol" class="form-label">Rol</label>
+              <select id="usuario-rol" class="form-select"></select>
+            </div>
+            <div id="error-usuario" class="alert alert-danger d-none"></div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" id="boton-guardar-usuario" class="btn btn-primary">Guardar</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal-detalle-usuario" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Información del usuario</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="cuerpo-detalle-usuario"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avisos de éxito y error -->
+  <div id="caja-notificaciones"></div>
+
+  <!-- Librerías (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+  <!-- Configuración y componentes -->
   <script src="assets/js/config/api.js"></script>
+  <script src="assets/js/components/notifications.js"></script>
+
+  <!-- Servicios: hablan con la API -->
   <script src="assets/js/services/authService.js"></script>
+  <script src="assets/js/services/categoryService.js"></script>
+  <script src="assets/js/services/countryService.js"></script>
+  <script src="assets/js/services/productService.js"></script>
+  <script src="assets/js/services/userService.js"></script>
+  <script src="assets/js/services/roleService.js"></script>
+
+  <!-- Módulos: pintan las pantallas -->
+  <script src="assets/js/modules/dashboard.js"></script>
+  <script src="assets/js/modules/categories.js"></script>
+  <script src="assets/js/modules/countries.js"></script>
+  <script src="assets/js/modules/products.js"></script>
+  <script src="assets/js/modules/roles.js"></script>
+  <script src="assets/js/modules/users.js"></script>
   <script src="assets/js/modules/auth.js"></script>
+
+  <!-- Menú, barra superior y arranque -->
+  <script src="assets/js/components/sidebar.js"></script>
+  <script src="assets/js/components/navbar.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
+
 </html>

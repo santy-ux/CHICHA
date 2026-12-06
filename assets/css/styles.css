@@ -1,3 +1,4 @@
+/* ===== Login ===== */
 .login-fondo {
   min-height: 100vh;
   display: flex;
@@ -9,4 +10,213 @@
 .login-card {
   width: 100%;
   max-width: 380px;
+}
+
+/* ===== Barra superior ===== */
+.barra-superior {
+  height: 60px;
+  background-color: #cfe5ff;
+  border-bottom: 2px solid #8bbcf5;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+
+/* ===== Menú lateral ===== */
+.menu-lateral {
+  width: 220px;
+  min-height: calc(100vh - 60px);
+  background-color: #2c3e50;
+  padding-top: 20px;
+}
+
+.enlace-menu {
+  display: block;
+  padding: 12px 24px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.enlace-menu:hover,
+.enlace-menu.activo {
+  background-color: #1a252f;
+  color: #ffffff;
+}
+
+/* ===== Contenido ===== */
+.contenido {
+  flex: 1;
+  min-width: 0;
+  background-color: #f4f6f9;
+}
+
+/* ===== Notificaciones ===== */
+#caja-notificaciones {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  z-index: 2000;
+  width: 300px;
+}
+
+/* ===== Tarjetas del dashboard ===== */
+.tarjeta-indicador {
+  border: none;
+  border-left: 5px solid #0d6efd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-indicador .icono {
+  font-size: 2.2rem;
+  color: #0d6efd;
+}
+
+.tarjeta-indicador .numero {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* ===== Tablas e imágenes ===== */
+.miniatura {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.bandera-img {
+  width: 28px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.bandera-emoji {
+  font-size: 1.3rem;
+}
+
+.imagen-detalle {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.barra-superior h5 {
+  color: #0b4a8f;
+  font-weight: bold;
+}
+
+.barra-superior h5 {
+  color: #0b4a8f;
+  font-weight: bold;
+}
+
+@keyframes movimientoFondo {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.contenido,
+.login-fondo {
+  background: linear-gradient(135deg, #dbeafe, #ffffff, #93c5fd, #ffffff, #bfdbfe);
+  background-size: 400% 400%;
+  animation: movimientoFondo 18s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contenido,
+  .login-fondo {
+    animation: none;
+  }
+}
+
+.tarjeta-indicador,
+.tarjeta-panel {
+  background-color: #ffffff;
+}
+
+.tarjeta-panel {
+  border: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.banner-bienvenida {
+  background: linear-gradient(90deg, #0d6efd, #5aa2ff);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.banner-bienvenida h2 {
+  margin: 0 0 4px 0;
+}
+
+.banner-bienvenida p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.modal-header {
+  background: linear-gradient(90deg, #cfe5ff, #eaf3ff);
+  border-bottom: 1px solid #bcd6f5;
+}
+
+.modal-header .modal-title {
+  color: #0b4a8f;
+  font-weight: bold;
+}
+
+.modal-footer {
+  background-color: #f6faff;
+  border-top: 1px solid #e1ecfa;
+}
+
+.modal-backdrop.show {
+  opacity: 0.5;
+  backdrop-filter: blur(3px);
+}
+
+.modal.fade .modal-dialog {
+  transform: translateY(30px) scale(0.97);
+  transition: transform 0.25s ease-out;
+}
+
+.modal.show .modal-dialog {
+  transform: none;
+}
+
+.icono-usuario {
+  font-size: 4rem;
+  color: #0d6efd;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus,
+.btn:focus,
+.btn-close:focus {
+  box-shadow: none;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
 }
